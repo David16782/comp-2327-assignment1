@@ -95,7 +95,7 @@ class Client:
             str: Client info formatted as a string
         """
 
-        return (f"Client Number: {self.__client_number}, "
-                + f"First Name: {self.__first_name}, "
-                + f"Last Name: {self.__last_name}, "
-                + f"Email Address: {self.__email_address}\n")
+        return (f"{self.__last_name}, "
+                + f"{self.__first_name}, "
+                + f"[{self.__client_number}] - "
+                + f"{self.__email_address}\n")
