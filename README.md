@@ -4,12 +4,12 @@ This project will be developed over the course of several assignments.  Each ass
 
 ## Author
 
-[Your name]
+David Wells
 
 ## Assignment
 
-Assignment [assignment number]: [Indicate the name and description of the current assignment]
+Assignment 1: Assignment1 classes and encapsulation.
 
 ## Encapsulation
 
-[use this section to explain how Encapsulation was achieved in the BankAccount class.]
+Encapsulation is achieved by creating private attributes using double under scores. Private attributes cannot be accessed outside of the class without using name mangling or defined accessors/mutators.
