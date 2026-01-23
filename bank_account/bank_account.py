@@ -6,7 +6,7 @@ class BankAccount:
     BankAccount class: Maintains Bank Account data
     """
 
-    def __init__(self, account_number: int, client_number: int, balance: float):
+    def __init__(self, account_number: int | None, client_number: int | None, balance: float | None):
         """
         Initializes the class attributes with argument values
 
@@ -20,12 +20,12 @@ class BankAccount:
                 or balance not of type float.        
         """
 
-        if isinstance(account_number, int):
+        if isinstance(account_number, int | None):
             self.__account_number = account_number
         else:
             raise ValueError("Account number must be of type int.")
         
-        if isinstance(client_number, int):
+        if isinstance(client_number, int | None):
             self.__client_number = client_number
         else:
             raise ValueError("Client number must be of type int.")
