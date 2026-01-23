@@ -6,7 +6,7 @@ class BankAccount:
     BankAccount class: Maintains Bank Account data
     """
 
-    def __init__(self, account_number: int, client_number: int, balance: float)
+    def __init__(self, account_number: int, client_number: int, balance: float):
         """
         Initializes the class attributes with argument values
 
@@ -63,7 +63,7 @@ class BankAccount:
         Returns:
             float: Clients account balance
         """
-        return self.get_balance
+        return self.__balance
     
     def update_balance(self, amount: float) -> None:
         """
@@ -80,7 +80,7 @@ class BankAccount:
             amount = float(amount)
             self.__balance += amount
         except (ValueError, TypeError):
-            raise ValueError("amount must be numeric")
+            self.__balance += 0
 
 
     def deposit(self, amount: float) -> None:
