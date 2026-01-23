@@ -26,7 +26,7 @@ class TestClient(unittest.TestCase):
     
     def test_init_invalid_client_number_raises_exception(self):
         #Arrange, Act and Assert
-        with self.assertRaises(TypeError):
+        with self.assertRaises(ValueError):
             Client("Not an int", "David", "Wells", "myemail@gmail.com")
 
     def test_init_invalid_first_name_raises_exception(self):

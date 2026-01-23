@@ -27,7 +27,7 @@ class Client:
         if isinstance(client_number, int):
             self.__client_number = client_number
         else:
-            raise TypeError("client number must be of type int.")
+            raise ValueError("client number must be of type int.")
         
         if len(first_name.strip()) > 0:
             self.__first_name = first_name
