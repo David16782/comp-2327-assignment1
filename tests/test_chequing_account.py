@@ -13,7 +13,7 @@ import unittest
 from bank_account.chequing_account import ChequingAccount
 from datetime import date
 
-class TestBankAccount(unittest.TestCase):
+class TestChequingAccount(unittest.TestCase):
     def test_init_valid(self):
         # Arrange & Act
         chequing_account = ChequingAccount(1234, 12345, 1000.0, date.today(), -100.0, 0.05)
