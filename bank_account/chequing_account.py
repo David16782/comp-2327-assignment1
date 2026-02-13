@@ -8,7 +8,7 @@ class ChequingAccount(BankAccount):
     """
     ChequingAccount class: Maintains Chequing Account data
     """
-    def __init__(self, account_number: int | None, client_number: int | None, balance: float | None, date_created: date, overdraft_limit: float, overdraft_rate: float, BASE_SERVICE_CHARGE: float):
+    def __init__(self, account_number: int | None, client_number: int | None, balance: float | None, date_created: date, overdraft_limit: float, overdraft_rate: float):
         """
         Initializes the class attributes with argument values
 
@@ -25,7 +25,7 @@ class ChequingAccount(BankAccount):
             ValueError: When account_number or client_number is not of type int.
                 or balance/BASE_SERVICE_CHARGE not of type float.
         """
-        super().__init__(account_number, client_number, balance, date_created, BASE_SERVICE_CHARGE)
+        super().__init__(account_number, client_number, balance, date_created)
 
         try:
             self.__overdraft_limit = float(overdraft_limit)

@@ -8,7 +8,9 @@ class BankAccount:
     BankAccount class: Maintains Bank Account data
     """
 
-    def __init__(self, account_number: int | None, client_number: int | None, balance: float | None, date_created: date, BASE_SERVICE_CHARGE: float = 0.50):
+    BASE_SERVICE_CHARGE = 0.50
+
+    def __init__(self, account_number: int | None, client_number: int | None, balance: float | None, date_created: date):
         """
         Initializes the class attributes with argument values
 
@@ -21,13 +23,8 @@ class BankAccount:
 
         Raises:
             ValueError: When account_number or client_number is not of type int.
-                or balance/BASE_SERVICE_CHARGE not of type float.
+                or balance.
         """
-
-        if isinstance(BASE_SERVICE_CHARGE, float):
-            self.BASE_SERVICE_CHARGE = BASE_SERVICE_CHARGE
-        else:
-            raise ValueError("BASE_SERVICE_CHARGE must be of type float.")
 
         if isinstance(account_number, int | None):
             self.__account_number = account_number
@@ -56,7 +53,7 @@ class BankAccount:
         Returns:
             float: The accounts base service charge.
         """
-        return self.__BASE_SERVICE_CHARGE
+        return self.BASE_SERVICE_CHARGE
         
     @property
     def get_account_number(self) -> int:
