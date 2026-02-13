@@ -28,7 +28,7 @@ class InvestmentAccount(BankAccount):
         """
         super().__init__(account_number, client_number, balance, date_created)
 
-        if management_fee == float:
+        if type(management_fee) is float:
             self.__management_fee = management_fee
         else:
             self.__management_fee = 2.55
