@@ -8,8 +8,13 @@ David Wells
 
 ## Assignment
 
-Assignment 1: Assignment1 classes and encapsulation.
+Assignment 2: Assignment2 Applying Object-Oriented Design
 
 ## Encapsulation
 
 Encapsulation is achieved by creating private attributes using double under scores. Private attributes cannot be accessed outside of the class without using name mangling or defined accessors/mutators.
+
+## Polymorphism
+
+Polymorphism is achieved by inheriting attributes from the BankAccount superclass and overriding the get_service_charges method.
+    It allows me to do things like at the end of A02_main where I made an update function rather than individually calling separate methods to update each class separately with their own methods.
