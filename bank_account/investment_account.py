@@ -34,7 +34,7 @@ class InvestmentAccount(BankAccount):
             self.__management_fee = 2.55
 
     def get_service_charges(self):
-        if self._date_created >= self.TEN_YEARS_AGO:
+        if self._date_created > self.TEN_YEARS_AGO:
             charge = self.BASE_SERVICE_CHARGE + self.__management_fee
         else:
             charge = self.BASE_SERVICE_CHARGE
@@ -46,7 +46,7 @@ class InvestmentAccount(BankAccount):
         Returns:
             str: InvestmentAccount info formatted as a string.
         """
-        if self._date_created >= self.TEN_YEARS_AGO:
+        if self._date_created > self.TEN_YEARS_AGO:
             fee = f"${self.__management_fee:,.2f}"
         else:
             fee = "Waived"
