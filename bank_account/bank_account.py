@@ -1,3 +1,5 @@
+from datetime import date
+
 __author__ = "David Wells"
 __Version__ = "1.0.0"
 
@@ -6,19 +8,26 @@ class BankAccount:
     BankAccount class: Maintains Bank Account data
     """
 
-    def __init__(self, account_number: int | None, client_number: int | None, balance: float | None):
+    def __init__(self, BASE_SERVICE_CHARGE: float = 0.50, account_number: int | None, client_number: int | None, balance: float | None, date_created: date):
         """
         Initializes the class attributes with argument values
 
         Args:
+            BASE_SERVICE_CHARGE (float): The base service charge default value of 0.50.
             account_number (int): The clients account_number.
             client_number (int): The clients id number.
             balance (float): The clients bank balance.
+            date_created(date): The date the account was created.
 
         Raises:
             ValueError: When account_number or client_number is not of type int.
-                or balance not of type float.        
+                or balance/BASE_SERVICE_CHARGE not of type float.
         """
+
+        if isinstance(BASE_SERVICE_CHARGE, float):
+            self.__BASE_SERVICE_CHARGE = BASE_SERVICE_CHARGE
+        else:
+            raise ValueError("BASE_SERVICE_CHARGE must be of type float.")
 
         if isinstance(account_number, int | None):
             self.__account_number = account_number
@@ -34,6 +43,20 @@ class BankAccount:
             self.__balance = float(balance)
         except:
             self.__balance = 0
+        
+        if isinstance(date_created, date):
+            self.date_created = date_created
+        else:
+            self.date_created = date.today()
+
+    def get_service_charges(self) -> float:
+        """
+        Accessor for BASE_SERVICE_CHARGE attribute
+
+        Returns:
+            float: The accounts base service charge.
+        """
+        return self.__BASE_SERVICE_CHARGE
         
     @property
     def get_account_number(self) -> int:
