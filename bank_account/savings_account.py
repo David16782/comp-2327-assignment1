@@ -54,5 +54,5 @@ class SavingsAccount(BankAccount):
 
         return (f"Account Number: {self.get_account_number} "
                 + f"Balance: ${self.get_balance:,.2f}\n"
-                + f"Minimum Balance: {self.__minimum_balance:,.2f} "
+                + f"Minimum Balance: ${self.__minimum_balance:,.2f} "
                 + "Account Type: Savings")
