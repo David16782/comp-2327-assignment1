@@ -18,3 +18,8 @@ Encapsulation is achieved by creating private attributes using double under scor
 
 Polymorphism is achieved by inheriting attributes from the BankAccount superclass and overriding the get_service_charges method.
     It allows me to do things like at the end of A02_main where I made an update function rather than individually calling separate methods to update each class separately with their own methods.
+
+## Strategy Pattern
+
+Strategy Patterns are used in this assignment to separate the logic of calculating fees away from the Account classes which should be just used for storing data. 
+    This can be helpful in maintaining the code. For example if I wanted to change fee logic there is a section of code that just handles fee logic making it simpler to modify. Or if I wanted to make a new account type I can easily make another strategy very cleanly.
