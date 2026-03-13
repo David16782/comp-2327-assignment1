@@ -23,3 +23,11 @@ Polymorphism is achieved by inheriting attributes from the BankAccount superclas
 
 Strategy Patterns are used in this assignment to separate the logic of calculating fees away from the Account classes which should be just used for storing data. 
     This can be helpful in maintaining the code. For example if I wanted to change fee logic there is a section of code that just handles fee logic making it simpler to modify. Or if I wanted to make a new account type I can easily make another strategy very cleanly.
+
+## Observer Pattern 
+The observer pattern is used to send notifications to the clients.
+    The bank account class acts as the subject and the client as the observer.
+
+    When an event happens in this case the update_balance it will check if it meets any conditions laid out such as the large transaction or the low balance warning and if it does it will send a message to the subject which is the client class. 
+
+    The client class then sends an email notification to the client.
