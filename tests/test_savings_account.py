@@ -22,7 +22,7 @@ class TestSavingsAccount(unittest.TestCase):
         self.assertEqual(1234, savings_account._BankAccount__account_number)
         self.assertEqual(12345, savings_account._BankAccount__client_number)
         self.assertEqual(1000.0, savings_account._BankAccount__balance)
-        self.assertEqual("2026-02-13", str(savings_account._date_created))
+        self.assertEqual(date.today(), savings_account._date_created)
         self.assertEqual(100.0, savings_account._SavingsAccount__minimum_balance)
     
     def test_init_min_bal_invalid(self):

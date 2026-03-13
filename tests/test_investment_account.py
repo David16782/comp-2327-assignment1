@@ -24,7 +24,7 @@ class TestInvestmentAccount(unittest.TestCase):
         self.assertEqual(1234, investment_account._BankAccount__account_number)
         self.assertEqual(12345, investment_account._BankAccount__client_number)
         self.assertEqual(1000.0, investment_account._BankAccount__balance)
-        self.assertEqual("2026-02-13", str(investment_account._date_created))
+        self.assertEqual(date.today(), investment_account._date_created)
         self.assertEqual(2.55, investment_account._InvestmentAccount__management_fee)
     
     def test_init_fee_not_valid(self):
@@ -71,7 +71,7 @@ class TestInvestmentAccount(unittest.TestCase):
         self.investment_account = InvestmentAccount(1234, 12345, 1000.0, date.today(), 2.55 )
         expected = (f"Account Number: 1234 "
                 + f"Balance: $1,000.00\n"
-                + f"Date Created: 2026-02-13 "
+                + f"Date Created: {date.today()} "
                 + f"Management Fee: $2.55 "
                 + "Account Type: Investment")
         # Act and Assert

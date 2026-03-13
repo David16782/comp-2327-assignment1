@@ -22,7 +22,7 @@ class TestChequingAccount(unittest.TestCase):
         self.assertEqual(1234, chequing_account._BankAccount__account_number)
         self.assertEqual(12345, chequing_account._BankAccount__client_number)
         self.assertEqual(1000.0, chequing_account._BankAccount__balance)
-        self.assertEqual("2026-02-13", str(chequing_account._date_created))
+        self.assertEqual(date.today(), chequing_account._date_created)
         self.assertEqual(-100.0, chequing_account._ChequingAccount__overdraft_limit)
         self.assertEqual(0.05, chequing_account._ChequingAccount__overdraft_rate)
 
@@ -45,7 +45,7 @@ class TestChequingAccount(unittest.TestCase):
         chequing_account = ChequingAccount(1234, 12345, 1000.0, "its the date", -100.0, 0.05)
 
         # Assert
-        self.assertEqual("2026-02-13", str(chequing_account._date_created))
+        self.assertEqual(date.today(), chequing_account._date_created)
 
     def test_service_charge_balance_greater(self):
         # Arrange
