@@ -29,7 +29,7 @@ class MinimumBalanceStrategy(ServiceChargeStrategy):
         Returns:
             float: The Service charge amount.
         """
-        if self.get_balance >= self.__minimum_balance:
+        if account.get_balance >= self._minimum_balance:
             charge = self.BASE_SERVICE_CHARGE
         else:
             charge = self.BASE_SERVICE_CHARGE * self.SERVICE_CHARGE_PREMIUM

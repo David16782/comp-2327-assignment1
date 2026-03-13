@@ -30,8 +30,8 @@ class OverdraftStrategy(ServiceChargeStrategy):
         Returns:
             float: The Service charge amount.
         """
-        if self.get_balance < self.__overdraft_limit:
-            fee = self.BASE_SERVICE_CHARGE + (self.__overdraft_limit - self.get_balance) * self.__overdraft_rate
+        if account.get_balance < self._overdraft_limit:
+            fee = self.BASE_SERVICE_CHARGE + (self._overdraft_limit - account.get_balance) * self._overdraft_rate
         else:
             fee = self.BASE_SERVICE_CHARGE
         return fee
