@@ -1,10 +1,15 @@
 from datetime import date
+from patterns.observer import Subject, Observer
 
 __author__ = "David Wells"
 __Version__ = "1.0.0"
 
-class BankAccount:
+class BankAccount(Subject):
     """BankAccount class: Maintains Bank Account data"""
+
+    LARGE_TRANSACTION_THRESHOLD = 9999.99
+    LOW_BALANCE_LEVEL = 50.0
+
     def __init__(self, account_number: int | None, client_number: int | None, balance: float | None, date_created: date):
         """
         Initializes the class attributes with argument values
@@ -19,6 +24,7 @@ class BankAccount:
             ValueError: When account_number or client_number is not of type int.
                 or balance.
         """
+        super().__init__()
 
         if isinstance(account_number, int | None):
             self.__account_number = account_number
@@ -89,6 +95,11 @@ class BankAccount:
             self.__balance += amount
         except (ValueError, TypeError):
             self.__balance += 0
+        
+        if self.__balance < self.LOW_BALANCE_LEVEL:
+            self.notify(f"Low balance warning {self.__balance}: on account {self.__account_number}.")
+        if abs(amount) > self.LARGE_TRANSACTION_THRESHOLD:
+            self.notify(f"Large transaction {amount}: on account {self.__account_number}")
 
 
     def deposit(self, amount: float) -> None:
@@ -141,7 +152,15 @@ class BankAccount:
             raise ValueError(f"Withdraw amount: {formatted_amount} must not exceed the account balance: {formatted_balance}.")
         else:
             self.update_balance(-amount)
-    
+
+    def attach(self, observer: Observer) -> None:
+        self._observers.append(observer)
+    def detach(self, observer: Observer) -> None:
+        if observer in self._observers:
+            self._observers.remove(observer)
+    def notify(self, message: str) -> None:
+        for observer in self._observers:
+            observer.update(message)
     def __str__(self) -> str:
         """
         Returns the string representation of the bank account
