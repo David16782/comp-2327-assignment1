@@ -1,5 +1,6 @@
 from datetime import date, timedelta
 from bank_account.bank_account import BankAccount
+from patterns.strategy import ManagementFeeStrategy
 
 __author__ = "David Wells"
 __Version__ = "1.0.0"
@@ -33,12 +34,17 @@ class InvestmentAccount(BankAccount):
         else:
             self.__management_fee = 2.55
 
+        self._strategy = ManagementFeeStrategy(date_created, management_fee)
+
     def get_service_charges(self):
-        if self._date_created >= self.TEN_YEARS_AGO:
-            charge = self.BASE_SERVICE_CHARGE + self.__management_fee
-        else:
-            charge = self.BASE_SERVICE_CHARGE
-        return charge
+        """
+        Function to get applicable service charges for Investment account.
+
+        Returns:
+            float: The accounts service charge.
+        """
+        return self._strategy.calculate_service_charges(self)
+    
     def __str__(self):
         """
         Returns the string representation of the investment account.

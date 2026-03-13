@@ -1,5 +1,6 @@
 from datetime import date
 from bank_account.bank_account import BankAccount
+from patterns.strategy import MinimumBalanceStrategy
 
 __author__ = "David Wells"
 __Version__ = "1.0.0"
@@ -32,17 +33,16 @@ class SavingsAccount(BankAccount):
             self.__minimum_balance = minimum_balance
         else:
             self.__minimum_balance = 50.0
+        self._strategy = MinimumBalanceStrategy(minimum_balance)
 
     def get_service_charges(self):
         """
-        returns:
-            charge(float): Value dependent on if the account reaches the min balance.
+        Function to get applicable service charges for Savings account.
+
+        Returns:
+            float: The accounts service charge.
         """
-        if self.get_balance >= self.__minimum_balance:
-            charge = self.BASE_SERVICE_CHARGE
-        else:
-            charge = self.BASE_SERVICE_CHARGE * self.SERVICE_CHARGE_PREMIUM
-        return charge
+        return self._strategy.calculate_service_charges(self)
     
     def __str__(self):
         """

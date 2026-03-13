@@ -4,18 +4,12 @@ __author__ = "David Wells"
 __Version__ = "1.0.0"
 
 class BankAccount:
-    """
-    BankAccount class: Maintains Bank Account data
-    """
-
-    BASE_SERVICE_CHARGE = 0.50
-
+    """BankAccount class: Maintains Bank Account data"""
     def __init__(self, account_number: int | None, client_number: int | None, balance: float | None, date_created: date):
         """
         Initializes the class attributes with argument values
 
         Args:
-            BASE_SERVICE_CHARGE (float): The base service charge default value of 0.50.
             account_number (int): The clients account_number.
             client_number (int): The clients id number.
             balance (float): The clients bank balance.
@@ -47,13 +41,7 @@ class BankAccount:
             self._date_created = date.today()
 
     def get_service_charges(self) -> float:
-        """
-        Accessor for BASE_SERVICE_CHARGE attribute
-
-        Returns:
-            float: The accounts base service charge.
-        """
-        return self.BASE_SERVICE_CHARGE
+        pass
         
     @property
     def get_account_number(self) -> int:

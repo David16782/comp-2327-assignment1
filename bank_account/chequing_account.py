@@ -1,5 +1,6 @@
 from datetime import date
 from bank_account.bank_account import BankAccount
+from patterns.strategy import OverdraftStrategy
 
 __author__ = "David Wells"
 __Version__ = "1.0.0"
@@ -37,6 +38,8 @@ class ChequingAccount(BankAccount):
         except:
             self.__overdraft_rate = 0.05
 
+        self._strategy = OverdraftStrategy(overdraft_limit, overdraft_rate)
+
     def get_service_charges(self) -> float:
         """
         Function to get applicable service charges for Chequing account.
@@ -44,13 +47,8 @@ class ChequingAccount(BankAccount):
         Returns:
             float: The accounts service charge.
         """
-
-        if self.get_balance < self.__overdraft_limit:
-            fee = self.BASE_SERVICE_CHARGE + (self.__overdraft_limit - self.get_balance) * self.__overdraft_rate
-        else:
-            fee = self.BASE_SERVICE_CHARGE
-        return fee
-
+        return self._strategy.calculate_service_charges(self)
+        
     def __str__(self) -> str:
         """
         Returns the string representation of the chequing account
