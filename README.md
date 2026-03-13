@@ -8,7 +8,7 @@ David Wells
 
 ## Assignment
 
-Assignment 2: Assignment2 Applying Object-Oriented Design
+Assignment 3: Assignment3 Patterns
 
 ## Encapsulation
 
